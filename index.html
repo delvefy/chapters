@@ -47,12 +47,12 @@
       <div id="setup-intro">
         <p>
           Chapters stores your book as plain <code>.txt</code> files in a GitHub
-          repository — one file per chapter. To connect it, you need a
-          <strong>fine-grained Personal Access Token</strong>:
+          repository — one file per chapter. All you need is a GitHub API key
+          (a <strong>fine-grained Personal Access Token</strong>):
         </p>
         <ol>
           <li>Open <a href="https://github.com/settings/tokens" target="_blank" rel="noopener">github.com/settings/tokens</a> → “Fine-grained tokens” → <em>Generate new token</em>.</li>
-          <li>Under <em>Repository access</em>, select <strong>only</strong> the repo that will hold your book.</li>
+          <li>Under <em>Repository access</em>, select <strong>only</strong> the repo that will hold your book. That's how the app knows which one to open.</li>
           <li>Under <em>Permissions → Repository permissions</em>, set <strong>Contents</strong> to <strong>Read and write</strong>. Nothing else is needed.</li>
         </ol>
         <p class="security-note">
@@ -65,7 +65,7 @@
       </div>
 
       <label class="field">
-        <span>Personal access token</span>
+        <span>GitHub API key</span>
         <span class="token-row">
           <input id="setup-token" type="password" required
                  autocomplete="off" autocapitalize="off" spellcheck="false"
@@ -74,24 +74,29 @@
         </span>
       </label>
 
-      <div class="field-grid">
+      <!-- Only shown when the key opens more than one repo -->
+      <label id="repo-picker" class="field" hidden>
+        <span>Repository</span>
+        <select id="setup-repo-select"></select>
+      </label>
+
+      <details id="setup-advanced" class="setup-advanced">
+        <summary>Advanced (optional)</summary>
         <label class="field">
-          <span>Repo owner</span>
-          <input id="setup-owner" required autocapitalize="off" spellcheck="false" placeholder="your-username">
+          <span>Repository</span>
+          <input id="setup-repo" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Found from your key">
         </label>
-        <label class="field">
-          <span>Repo name</span>
-          <input id="setup-repo" required autocapitalize="off" spellcheck="false" placeholder="my-novel">
-        </label>
-        <label class="field">
-          <span>Branch</span>
-          <input id="setup-branch" value="main" autocapitalize="off" spellcheck="false">
-        </label>
-        <label class="field">
-          <span>Folder <small>(optional)</small></span>
-          <input id="setup-folder" autocapitalize="off" spellcheck="false" placeholder="manuscript/">
-        </label>
-      </div>
+        <div class="field-grid">
+          <label class="field">
+            <span>Branch</span>
+            <input id="setup-branch" autocapitalize="off" spellcheck="false" placeholder="Repo default">
+          </label>
+          <label class="field">
+            <span>Folder</span>
+            <input id="setup-folder" autocapitalize="off" spellcheck="false" placeholder="Whole repo">
+          </label>
+        </div>
+      </details>
 
       <div class="setup-actions">
         <button type="button" id="setup-cancel" class="btn ghost" hidden>Cancel</button>

@@ -48,15 +48,17 @@ at the repo root or in a folder you choose (e.g. `manuscript/`).
 
 ### 3. Configure the app
 
-Open the app. The first-run screen asks for:
+Open the app, paste your token, and tap **Save & connect**. The app finds the
+repo and its default branch from the token. If the token opens several repos,
+you pick one from a list.
 
-| Field  | Meaning                                             | Example       |
-| ------ | --------------------------------------------------- | ------------- |
-| Token  | The fine-grained PAT from step 2                     | `github_pat_…`|
-| Owner  | The user or org that owns the repo                   | `janeauthor`  |
-| Repo   | Repository name                                      | `my-novel`    |
-| Branch | Branch to read/write (default `main`)                | `main`        |
-| Folder | Optional folder for chapters, empty = repo root      | `manuscript/` |
+Optional overrides live under **Advanced**:
+
+| Field      | Meaning                                  | Default             |
+| ---------- | ---------------------------------------- | ------------------- |
+| Repository | `owner/name` of the repo                 | Found from the token |
+| Branch     | Branch to read/write                     | Repo default        |
+| Folder     | Folder for chapters, e.g. `manuscript/`  | Repo root           |
 
 The folder doesn't need to exist yet — GitHub creates it with your first
 committed chapter. You can change all of this later under **Settings** in the

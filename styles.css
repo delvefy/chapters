@@ -196,7 +196,8 @@ code {
   color: var(--text-dim);
   margin-bottom: 6px;
 }
-.field input {
+.field input,
+.field select {
   width: 100%;
   font: inherit;
   font-size: 16px;               /* prevents iOS zoom-on-focus */
@@ -207,7 +208,8 @@ code {
   padding: 12px 14px;
   min-height: 44px;
 }
-.field input:focus {
+.field input:focus,
+.field select:focus {
   outline: 2px solid var(--accent);
   outline-offset: -1px;
 }
@@ -223,6 +225,14 @@ code {
 }
 @media (max-width: 420px) {
   .field-grid { grid-template-columns: 1fr; }
+}
+
+.setup-advanced { margin-bottom: 14px; }
+.setup-advanced summary {
+  padding: 10px 0;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  cursor: pointer;
 }
 
 .setup-actions {

@@ -159,9 +159,57 @@ function contentsUrl(cfg, path) {
  * Operations
  * ---------------------------------------------------------------- */
 
-/** Cheap sanity check used by the setup screen: can we see the repo at all? */
+const repoUrl = (r) => `/repos/${encodeURIComponent(r.owner)}/${encodeURIComponent(r.repo)}`;
+
+/** Check that the token can see the repo; returns its default branch. */
 export async function validateRepo(cfg, token) {
-  await api(token, `/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}`);
+  const repo = await (await api(token, repoUrl(cfg))).json();
+  return { defaultBranch: repo.default_branch || 'main' };
+}
+
+/**
+ * Work out which repos a token was made for: [{ owner, repo }], newest first.
+ *
+ * /user/repos also lists public repos a fine-grained token was NOT granted.
+ * Listing collaborators needs a real grant, so it's used to filter those out.
+ */
+export async function findRepos(token) {
+  const PER_PAGE = 100;
+  const all = [];
+  for (let page = 1; ; page++) {
+    const res = await api(token, `/user/repos?sort=pushed&per_page=${PER_PAGE}&page=${page}`);
+    const batch = await res.json();
+    all.push(...batch);
+    if (batch.length < PER_PAGE) break;
+  }
+
+  const writable = all
+    .filter((r) => r.permissions?.push && !r.archived)
+    .map((r) => ({ owner: r.owner.login, repo: r.name, isPrivate: r.private }));
+  const strip = (list) => list.map(({ owner, repo }) => ({ owner, repo }));
+
+  // Classic tokens aren't scoped to repos; a single match needs no filtering.
+  if (!token.startsWith('github_pat_') || writable.length < 2) return strip(writable);
+
+  const granted = [];
+  const CONCURRENCY = 10;
+  for (let i = 0; i < writable.length; i += CONCURRENCY) {
+    const batch = writable.slice(i, i + CONCURRENCY);
+    const ok = await Promise.all(batch.map((r) => r.isPrivate || hasGrant(r, token)));
+    granted.push(...batch.filter((_, j) => ok[j]));
+  }
+  // Inconclusive? Let the user pick from everything.
+  return strip(granted.length ? granted : writable);
+}
+
+async function hasGrant(repo, token) {
+  try {
+    await api(token, `${repoUrl(repo)}/collaborators?per_page=1`);
+    return true;
+  } catch (err) {
+    if (err.kind === 'forbidden' || err.kind === 'not-found') return false;
+    throw err;
+  }
 }
 
 /**
