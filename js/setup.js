@@ -11,6 +11,15 @@ let onSavedCallback = () => {};
 
 const el = (id) => document.getElementById(id);
 
+/** True in an iPhone/iPad browser tab, false once launched from the home screen. */
+function canInstallOnIos() {
+  const ios =
+    /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    // iPadOS identifies as a Mac by default.
+    (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  return ios && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches;
+}
+
 export function initSetup({ onSaved }) {
   onSavedCallback = onSaved;
 
@@ -45,6 +54,8 @@ export function showSetup() {
   el('setup-cancel').hidden = !configured;
   el('setup-heading').textContent = configured ? 'Settings' : 'Welcome to Chapters';
   el('setup-intro').hidden = configured;
+  el('ios-install').hidden = !canInstallOnIos();
+  el('ios-install-drafts').hidden = !configured;
 
   el('app-screen').hidden = true;
   el('setup-screen').hidden = false;

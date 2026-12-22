@@ -11,7 +11,7 @@
  * Bump VERSION whenever any shell file changes so clients pick up updates.
  */
 
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CACHE = `chapters-shell-${VERSION}`;
 
 const SHELL = [
@@ -26,6 +26,7 @@ const SHELL = [
   './js/ui.js',
   './js/setup.js',
   './icons/icon.svg',
+  './icons/apple-touch-icon.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-512-maskable.png',

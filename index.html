@@ -13,7 +13,7 @@
   <!-- PWA -->
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -28,6 +28,21 @@
   <section id="setup-screen" class="screen setup" hidden>
     <form id="setup-form" class="setup-card">
       <h1 id="setup-heading">Welcome to Chapters</h1>
+
+      <!-- iOS browsers have no install prompt; shown by setup.js when relevant -->
+      <aside id="ios-install" class="install-card" aria-labelledby="ios-install-heading" hidden>
+        <h2 id="ios-install-heading">Install on this device</h2>
+        <ol>
+          <li>Open this page in <strong>Safari</strong>.</li>
+          <li>Tap <strong>Share</strong> (it may be inside the <strong>•••</strong> menu).</li>
+          <li>Choose <strong>Add to Home Screen</strong> (scroll down, or tap <em>More</em>, if you don't see it).</li>
+          <li>If you see <strong>Open as Web App</strong>, keep it on, then tap <strong>Add</strong>.</li>
+        </ol>
+        <p>
+          The installed app has its own storage, so enter your token there.
+          <span id="ios-install-drafts" hidden>Commit any local edits here first — they won't carry over.</span>
+        </p>
+      </aside>
 
       <div id="setup-intro">
         <p>

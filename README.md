@@ -86,8 +86,12 @@ one, if you don't mind the app living next to your manuscript):
 3. Your app appears at `https://<username>.github.io/chapters-app/` after a
    minute. All paths in the app are relative, so subdirectory hosting works
    out of the box.
-4. Open it on your phone and use *Add to Home Screen* / *Install app* to get
-   the standalone PWA experience.
+4. Install it on your phone:
+   - **iPhone/iPad**: open it in Safari → **Share** (may be inside **•••**) →
+     **Add to Home Screen** → **Add**. iOS never shows an install prompt.
+     The installed app has its own storage: commit local edits in the browser
+     first, then enter your token in the installed app.
+   - **Android**: browser menu → **Install app** / **Add to Home screen**.
 
 > **Note.** GitHub Pages sites are public even for private repos on free
 > plans. That's fine — the app contains no secrets; your token stays on your

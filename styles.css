@@ -177,6 +177,17 @@ code {
   color: var(--text-dim);
 }
 
+.install-card {
+  background: var(--bg-raised);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 20px;
+}
+.install-card h2 { font-size: 1.05rem; margin: 0 0 8px; }
+.install-card ol { margin: 0 0 10px; }
+.install-card p { margin: 0; font-size: 0.9rem; color: var(--text-dim); }
+
 .field { display: block; margin-bottom: 14px; }
 .field > span {
   display: block;
